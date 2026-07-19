@@ -1,0 +1,95 @@
+.shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) var(--space-xxl);
+  animation: fadeUp 0.45s ease both;
+}
+
+@media (min-width: 640px) {
+  .shell {
+    padding: var(--space-xl) var(--space-lg) var(--space-xxl);
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: fit-content;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  line-height: 1;
+}
+
+.brandName::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-left: 0.12em;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 35%,
+    #fff 0 28%,
+    var(--color-amber) 29% 52%,
+    var(--color-ink) 53% 100%
+  );
+  vertical-align: 0.08em;
+}
+
+.tagline {
+  color: var(--color-ink-muted);
+  font-size: 1rem;
+  max-width: 36ch;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tab:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+}
+
+.tabActive {
+  background: var(--color-ink);
+  color: #fff;
+  border-color: var(--color-ink);
+}
+
+.main {
+  min-height: 40vh;
+}
