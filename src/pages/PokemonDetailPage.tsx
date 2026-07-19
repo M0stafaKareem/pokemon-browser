@@ -2,6 +2,7 @@ import { Link, useLocation, useParams } from 'react-router'
 import { usePokemonDetail } from '../hooks/usePokemon'
 import { QueryBoundary } from '../components/QueryBoundary'
 import { DetailSkeleton } from '../components/DetailSkeleton'
+import { PokemonImage } from '../components/PokemonImage'
 import { typeColors } from '../styles/typeColors'
 import styles from './PokemonDetailPage.module.css'
 
@@ -119,15 +120,12 @@ function DetailContent() {
         <div className={styles.body}>
           <div className={styles.left}>
             <div className={styles.art}>
-              {artwork ? (
-                <img
-                  className={styles.sprite}
-                  src={artwork}
-                  alt={`${data.name} artwork`}
-                />
-              ) : (
-                <p>No sprite available</p>
-              )}
+              <PokemonImage
+                className={styles.sprite}
+                src={artwork || null}
+                alt={`${data.name} artwork`}
+                loading="eager"
+              />
             </div>
 
             <div className={styles.types}>

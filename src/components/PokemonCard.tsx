@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import type { PokemonCardData } from '../types/pokemon'
+import { PokemonImage } from './PokemonImage'
 import styles from './PokemonCard.module.css'
 
 type PokemonCardProps = {
@@ -19,7 +20,7 @@ export function PokemonCard({ pokemon, from, style }: PokemonCardProps) {
       aria-label={`View details for ${pokemon.name}`}
     >
       <div className={styles.spriteWrap}>
-        <img
+        <PokemonImage
           className={styles.sprite}
           src={pokemon.spriteUrl}
           alt=""
