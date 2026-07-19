@@ -2,7 +2,7 @@ import type { PokemonDetail, PokemonListResponse } from '../types/pokemon'
 
 const API_BASE = 'https://pokeapi.co/api/v2'
 
-export const PAGE_SIZE = 10
+export const PAGE_SIZE = 12
 
 export function getPokemonIdFromUrl(url: string): number {
   const parts = url.replace(/\/$/, '').split('/')
