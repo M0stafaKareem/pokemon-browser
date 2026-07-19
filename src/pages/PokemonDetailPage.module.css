@@ -1,0 +1,270 @@
+.section {
+  animation: fadeUp 0.4s ease both;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: var(--space-md);
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  transition: color 0.15s ease;
+}
+
+.back:hover {
+  color: var(--color-ink);
+}
+
+.card {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: var(--space-xl) var(--space-lg);
+  color: #fff;
+  text-align: center;
+}
+
+.heroTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sparkle {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  opacity: 0.95;
+}
+
+.name {
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  text-transform: capitalize;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.idLabel {
+  font-weight: 600;
+  font-size: 1rem;
+  opacity: 0.9;
+  letter-spacing: 0.04em;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-xl) var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .body {
+    grid-template-columns: minmax(220px, 280px) 1fr;
+    align-items: start;
+    gap: var(--space-xxl);
+    padding: var(--space-xl);
+  }
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.art {
+  display: grid;
+  place-items: center;
+  width: min(220px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-mist);
+}
+
+.sprite {
+  width: 78%;
+  height: auto;
+}
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.typeBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: capitalize;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+}
+
+.measures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.measureCard {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.measureIcon {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--color-ink-muted);
+  flex-shrink: 0;
+}
+
+.measureLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.measureValue {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 0.1rem;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.blockTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.statList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.statRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.statMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.statLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.statValue {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.statTrack {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(11, 29, 54, 0.08);
+  overflow: hidden;
+}
+
+.statFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.35s ease;
+}
+
+.abilityList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.abilityItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.abilityBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.abilityHidden {
+  background: var(--color-mist);
+  color: var(--color-ink-muted);
+  border-color: transparent;
+}
+
+.hiddenTag {
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+  font-style: italic;
+}
+
+.xpValue {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-amber-deep);
+}
