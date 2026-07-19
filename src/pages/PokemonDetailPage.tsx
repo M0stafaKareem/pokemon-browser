@@ -1,7 +1,7 @@
 import { Link, useLocation, useParams } from 'react-router'
 import { usePokemonDetail } from '../hooks/usePokemon'
 import { QueryBoundary } from '../components/QueryBoundary'
-import { SkeletonGrid } from '../components/SkeletonGrid'
+import { DetailSkeleton } from '../components/DetailSkeleton'
 import { typeColors } from '../styles/typeColors'
 import styles from './PokemonDetailPage.module.css'
 
@@ -246,7 +246,7 @@ function DetailContent() {
 
 export function PokemonDetailPage() {
   return (
-    <QueryBoundary fallback={<SkeletonGrid count={1} />}>
+    <QueryBoundary fallback={<DetailSkeleton />}>
       <DetailContent />
     </QueryBoundary>
   )
