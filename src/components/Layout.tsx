@@ -20,6 +20,14 @@ export function AppLayout() {
           >
             Pagination
           </NavLink>
+          <NavLink
+            to="/load-more"
+            className={({ isActive }) =>
+              isActive ? `${styles.tab} ${styles.tabActive}` : styles.tab
+            }
+          >
+            Load More
+          </NavLink>
         </nav>
       </header>
       <main className={styles.main}>
