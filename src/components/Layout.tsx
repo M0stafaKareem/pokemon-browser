@@ -8,7 +8,8 @@ export function AppLayout() {
         <Link to="/pagination" className={styles.brand}>
           <span className={styles.brandName}>Pokédex</span>
           <p className={styles.tagline}>
-            Browse every Pokémon with pagination or continuous load-more.
+            Browse every Pokémon with pagination, load-more, or infinite
+            scroll.
           </p>
         </Link>
         <nav className={styles.nav} aria-label="List modes">
@@ -27,6 +28,14 @@ export function AppLayout() {
             }
           >
             Load More
+          </NavLink>
+          <NavLink
+            to="/infinite-scroll"
+            className={({ isActive }) =>
+              isActive ? `${styles.tab} ${styles.tabActive}` : styles.tab
+            }
+          >
+            Infinite Scroll
           </NavLink>
         </nav>
       </header>
