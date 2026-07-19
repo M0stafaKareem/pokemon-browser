@@ -1,0 +1,41 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(198, 40, 40, 0.25);
+  background: var(--color-danger-bg);
+  animation: fadeUp 0.35s ease both;
+}
+
+.title {
+  color: var(--color-danger);
+  font-size: 1.4rem;
+}
+
+.message {
+  color: var(--color-ink-muted);
+  max-width: 52ch;
+  line-height: 1.5;
+}
+
+.retry {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 0.7rem 1.25rem;
+  background: var(--color-ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+.retry:hover {
+  background: var(--color-ink-muted);
+}
+
+.retry:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 2px;
+}
