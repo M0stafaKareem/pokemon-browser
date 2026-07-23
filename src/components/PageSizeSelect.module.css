@@ -1,8 +1,8 @@
 .control {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-sm);
-  margin-left: auto;
 }
 
 .label {
