@@ -4,6 +4,7 @@ import { flattenUniqueCards, usePokemonInfinite } from '../hooks/usePokemon'
 import { PokemonGrid } from '../components/PokemonGrid'
 import { PokeballSpinner } from '../components/PokeballSpinner'
 import { QueryBoundary } from '../components/QueryBoundary'
+import { ScrollToTopButton } from '../components/ScrollToTopButton'
 import styles from './ListPage.module.css'
 
 function InfiniteScrollContent() {
@@ -58,6 +59,7 @@ export function InfiniteScrollPage() {
       <QueryBoundary>
         <InfiniteScrollContent />
       </QueryBoundary>
+      <ScrollToTopButton />
     </section>
   )
 }
