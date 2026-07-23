@@ -27,16 +27,16 @@
 }
 
 .spriteWrap {
-  width: 96px;
-  height: 96px;
+  width: 128px;
+  height: 128px;
   display: grid;
   place-items: center;
 }
 
 .sprite {
-  width: 96px;
-  height: 96px;
-  image-rendering: pixelated;
+  width: 128px;
+  height: 128px;
+  object-fit: contain;
 }
 
 .name {

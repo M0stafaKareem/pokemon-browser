@@ -25,8 +25,8 @@ export function PokemonCard({ pokemon, from, style }: PokemonCardProps) {
           src={pokemon.spriteUrl}
           alt=""
           loading="lazy"
-          width={96}
-          height={96}
+          width={128}
+          height={128}
         />
       </div>
       <span className={styles.name}>{pokemon.name}</span>
