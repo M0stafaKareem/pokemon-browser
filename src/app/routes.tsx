@@ -1,9 +1,9 @@
 import { Navigate, createBrowserRouter } from 'react-router'
-import { AppLayout } from '../components/Layout'
-import { PaginationPage } from '../pages/PaginationPage'
-import { LoadMorePage } from '../pages/LoadMorePage'
-import { InfiniteScrollPage } from '../pages/InfiniteScrollPage'
-import { PokemonDetailPage } from '../pages/PokemonDetailPage'
+import { AppLayout } from '@/app/Layout'
+import { InfiniteScrollPage } from '@/features/infinite-scroll/InfiniteScrollPage'
+import { LoadMorePage } from '@/features/load-more/LoadMorePage'
+import { PaginationPage } from '@/features/pagination/PaginationPage'
+import { PokemonDetailPage } from '@/features/pokemon-detail/PokemonDetailPage'
 
 export const router = createBrowserRouter([
   {

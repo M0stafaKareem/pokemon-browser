@@ -1,4 +1,4 @@
-import type { PokemonDetail, PokemonListResponse } from '../types/pokemon'
+import type { PokemonDetail, PokemonListResponse } from '@/shared/types/pokemon'
 
 const API_BASE = 'https://pokeapi.co/api/v2'
 

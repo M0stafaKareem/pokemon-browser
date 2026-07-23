@@ -1,20 +1,21 @@
 import { useEffect, useRef } from 'react'
-import { flattenUniqueCards, usePokemonInfinite } from '../hooks/usePokemon'
-import { usePageSize } from '../hooks/usePageSize'
-import { PokemonGrid } from '../components/PokemonGrid'
-import { PokeballSpinner } from '../components/PokeballSpinner'
-import { PageSizeSelect } from '../components/PageSizeSelect'
-import { buildModePath } from '../lib/pageSize'
-import { QueryBoundary } from '../components/QueryBoundary'
-import { ScrollToTopButton } from '../components/ScrollToTopButton'
-import styles from './ListPage.module.css'
+import { flattenUniqueCards } from '@/shared/hooks/flattenUniqueCards'
+import { usePageSize } from '@/shared/hooks/usePageSize'
+import { buildModePath } from '@/shared/lib/pageSize'
+import { PageSizeSelect } from '@/shared/ui/PageSizeSelect'
+import { PokemonGrid } from '@/shared/ui/PokemonGrid'
+import { QueryBoundary } from '@/shared/ui/QueryBoundary'
+import styles from '@/shared/styles/ListPage.module.css'
+import { PokeballSpinner } from './PokeballSpinner'
+import { ScrollToTopButton } from './ScrollToTopButton'
+import { useInfiniteScrollPokemon } from './useInfiniteScrollPokemon'
 
 /** Prefetch distance — keep in sync with the fill-viewport check below. */
 const ROOT_MARGIN_PX = 480
 
 function InfiniteScrollContent({ pageSize }: { pageSize: number }) {
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    usePokemonInfinite(pageSize, 'infinite-scroll')
+    useInfiniteScrollPokemon(pageSize)
 
   const sentinelRef = useRef<HTMLDivElement>(null)
   const fetchNextPageRef = useRef(fetchNextPage)

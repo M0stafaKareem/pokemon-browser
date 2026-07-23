@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
-import type { PokemonCardData } from '../types/pokemon'
+import type { PokemonCardData } from '@/shared/types/pokemon'
 import { PokemonImage } from './PokemonImage'
 import styles from './PokemonCard.module.css'
 

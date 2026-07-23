@@ -1,4 +1,4 @@
-import { PAGE_SIZE } from '../api/pokeapi'
+import { PAGE_SIZE } from '@/shared/api/pokeapi'
 
 export const PAGE_SIZE_OPTIONS = [8, 12, 16, 24] as const
 

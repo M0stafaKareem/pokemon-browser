@@ -1,7 +1,7 @@
 import {
   PAGE_SIZE_OPTIONS,
   type PageSizeOption,
-} from '../lib/pageSize'
+} from '@/shared/lib/pageSize'
 import styles from './PageSizeSelect.module.css'
 
 type PageSizeSelectProps = {

@@ -1,15 +1,16 @@
-import { flattenUniqueCards, usePokemonInfinite } from '../hooks/usePokemon'
-import { usePageSize } from '../hooks/usePageSize'
-import { PokemonGrid } from '../components/PokemonGrid'
-import { LoadMoreButton } from '../components/LoadMoreButton'
-import { PageSizeSelect } from '../components/PageSizeSelect'
-import { buildModePath } from '../lib/pageSize'
-import { QueryBoundary } from '../components/QueryBoundary'
-import styles from './ListPage.module.css'
+import { flattenUniqueCards } from '@/shared/hooks/flattenUniqueCards'
+import { usePageSize } from '@/shared/hooks/usePageSize'
+import { buildModePath } from '@/shared/lib/pageSize'
+import { PageSizeSelect } from '@/shared/ui/PageSizeSelect'
+import { PokemonGrid } from '@/shared/ui/PokemonGrid'
+import { QueryBoundary } from '@/shared/ui/QueryBoundary'
+import styles from '@/shared/styles/ListPage.module.css'
+import { LoadMoreButton } from './LoadMoreButton'
+import { useLoadMorePokemon } from './useLoadMorePokemon'
 
 function LoadMoreContent({ pageSize }: { pageSize: number }) {
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    usePokemonInfinite(pageSize, 'load-more')
+    useLoadMorePokemon(pageSize)
 
   const cards = flattenUniqueCards(data.pages)
   const total = data.pages[0]?.count ?? cards.length

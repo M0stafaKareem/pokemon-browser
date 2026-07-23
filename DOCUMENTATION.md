@@ -45,39 +45,36 @@ pokemon-browser/
 ├── README.md
 ├── vercel.json               ← SPA fallback for client routes
 ├── index.html                ← fonts + document shell
-├── vite.config.ts
+├── vite.config.ts            ← React plugin + `@/` → `src/` alias
 └── src/
     ├── main.tsx              ← providers: QueryClient, Router + global.css
-    ├── api/pokeapi.ts        ← pure HTTP helpers (easy to unit test)
-    ├── types/pokemon.ts      ← shared TypeScript models
-    ├── hooks/usePokemon.ts   ← query keys + Suspense hooks
-    ├── styles/
-    │   ├── global.css        ← CSS variables, reset, atmosphere, motion
-    │   └── typeColors.ts     ← Pokémon type badge colors (dynamic styles)
-    ├── components/           ← presentational / reusable UI (+ *.module.css)
-    │   ├── Layout.tsx
-    │   ├── PokemonCard.tsx
-    │   ├── PokemonGrid.tsx
-    │   ├── PaginationControls.tsx
-    │   ├── LoadMoreButton.tsx
-    │   ├── SkeletonGrid.tsx
-    │   ├── ErrorFallback.tsx
-    │   └── QueryBoundary.tsx ← Suspense + ErrorBoundary wrapper
-    ├── pages/                ← route-level screens (+ *.module.css)
-    │   ├── PaginationPage.tsx
-    │   ├── LoadMorePage.tsx
-    │   ├── InfiniteScrollPage.tsx
-    │   └── PokemonDetailPage.tsx
-    └── routes/index.tsx      ← createBrowserRouter config
+    ├── app/
+    │   ├── Layout.tsx        ← brand shell + mode switcher
+    │   └── routes.tsx        ← createBrowserRouter config
+    ├── features/
+    │   ├── pagination/       ← page, controls, usePokemonPage
+    │   ├── load-more/        ← page, button, useLoadMorePokemon
+    │   ├── infinite-scroll/  ← page, spinner, ScrollToTopButton, hook
+    │   └── pokemon-detail/   ← page, skeleton, typeColors, detail hook
+    └── shared/
+        ├── api/pokeapi.ts    ← pure HTTP helpers (easy to unit test)
+        ├── types/pokemon.ts  ← shared TypeScript models
+        ├── lib/pageSize.ts   ← page-size options + localStorage helpers
+        ├── styles/
+        │   ├── global.css    ← CSS variables, reset, atmosphere, motion
+        │   └── ListPage.module.css
+        ├── hooks/            ← pokemonKeys, infinite query, usePageSize, …
+        └── ui/               ← PokemonGrid/Card/Image, PageSizeSelect,
+                              QueryBoundary, SkeletonGrid, ErrorFallback
 ```
 
 ### Separation of concerns
 
-- **`api/`** — no React. Fetch + parse only. Testable with mocked `fetch`.
-- **`hooks/`** — wires API to TanStack Query (keys, mappers, infinite params).
-- **`components/`** — UI without knowing *how* data was fetched.
-- **`pages/`** — compose hooks + components for a route.
-- **`styles/`** — global tokens/reset; components own local CSS Modules.
+- **`features/*`** — one folder per browsing mode (and detail); owns the route page and mode-specific UI/hooks.
+- **`shared/api`** — no React. Fetch + parse only. Testable with mocked `fetch`.
+- **`shared/hooks`** — cross-mode query keys, infinite list hook, page-size persistence (`usePageSize`).
+- **`shared/ui`** — presentational list kit used by all three list modes.
+- **`app/`** — layout shell and router wiring.
 
 ---
 
@@ -85,23 +82,23 @@ pokemon-browser/
 
 ### 4.1 Pagination view (`/pagination`)
 
-- Page size is fixed at **10** (`PAGE_SIZE`).
+- Default page size is **12** (`PAGE_SIZE`); users can pick 8 / 12 / 16 / 24 via `PageSizeSelect`. Choice is persisted with `usePageSize` (URL `?pageSize=` + localStorage) across all list modes.
 - Current page is stored in the URL (`?page=2`) via `useSearchParams`, so pages are shareable and survive refresh.
-- `usePokemonPage(page)` uses `useSuspenseQuery` with key `['pokemon','list', page, pageSize]`.
+- `usePokemonPage(page, pageSize)` uses `useSuspenseQuery` with key `['pokemon','list', page, pageSize]`.
 - Controls: **Prev**, **Next**, and a compact **page number** strip (with ellipsis for large totals).
 
 ### 4.2 Load More view (`/load-more`)
 
-- Uses `useSuspenseInfiniteQuery` with `initialPageParam: 0` and `getNextPageParam` advancing by `PAGE_SIZE` while `next` is present.
+- Uses `useLoadMorePokemon` → shared `usePokemonInfinite` with `initialPageParam: 0` and `getNextPageParam` advancing by the selected page size while `next` is present.
 - Pages are flattened with **`flattenUniqueCards`** (ID-based Set) so duplicates never appear if batches overlap or remount.
 - Query key `['pokemon','infinite','load-more', pageSize]` is **separate** from pagination and infinite-scroll keys.
 
 ### 4.3 Infinite Scroll view (`/infinite-scroll`)
 
-- Same infinite-query pattern as Load More, with key `['pokemon','infinite','infinite-scroll', pageSize]`.
+- Same infinite-query pattern via `useInfiniteScrollPokemon`, with key `['pokemon','infinite','infinite-scroll', pageSize]`.
 - An `IntersectionObserver` sentinel near the bottom of the list triggers `fetchNextPage` — no button click required.
-- Footer meta shows loaded count and “Loading more…” / “End of list” status.
-
+- Includes `PageSizeSelect`, a reserved loader region (`PokeballSpinner`), and `ScrollToTopButton`.
+- Footer meta shows loaded count and “End of list” status when exhausted.
 ### 4.4 Detail page (`/pokemon/:id`)
 
 - Dedicated route (not modal/drawer/inline expand).
@@ -114,7 +111,7 @@ pokemon-browser/
 
 The list endpoint returns `{ name, url }` only. The app parses the numeric **id** from `url` and loads sprites from the public sprite CDN:
 
-`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{id}.png`
+`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/{id}.png`
 
 This keeps the grid fast (one list request per page, not one detail request per card).
 
@@ -166,13 +163,14 @@ npm run preview
 
 | Requirement | Where to look |
 |-------------|----------------|
-| Pagination grid | `src/pages/PaginationPage.tsx`, `PaginationControls.tsx` |
-| Load More grid | `src/pages/LoadMorePage.tsx`, `LoadMoreButton.tsx`, `flattenUniqueCards` |
-| Infinite Scroll | `src/pages/InfiniteScrollPage.tsx` (IntersectionObserver sentinel) |
-| Detail route | `src/pages/PokemonDetailPage.tsx`, `routes/index.tsx` |
-| Loading / error / retry | `QueryBoundary.tsx`, `SkeletonGrid.tsx`, `ErrorFallback.tsx` |
-| Modular API | `api/pokeapi.ts`, `hooks/usePokemon.ts` |
+| Pagination grid | `src/features/pagination/` |
+| Load More grid | `src/features/load-more/`, `shared/hooks/flattenUniqueCards.ts` |
+| Infinite Scroll | `src/features/infinite-scroll/` (IntersectionObserver + ScrollToTopButton) |
+| Detail route | `src/features/pokemon-detail/`, `src/app/routes.tsx` |
+| Loading / error / retry | `shared/ui/QueryBoundary.tsx`, `SkeletonGrid.tsx`, `ErrorFallback.tsx` |
+| Modular API | `shared/api/pokeapi.ts`, feature + shared hooks |
 | React Query + Suspense + Error Boundaries | hooks + `QueryBoundary` |
+| Page size persistence | `shared/hooks/usePageSize.ts`, `shared/lib/pageSize.ts` |
 | Responsive | CSS variables + grid CSS Modules |
 | Docs | this file + README |
 

@@ -3,7 +3,7 @@ import {
   buildModePath,
   getStoredPageSize,
   parsePageSize,
-} from '../lib/pageSize'
+} from '@/shared/lib/pageSize'
 import styles from './Layout.module.css'
 
 export function AppLayout() {

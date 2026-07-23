@@ -1,12 +1,12 @@
 import { useEffect } from 'react'
 import { useSearchParams } from 'react-router'
-import { PAGE_SIZE } from '../api/pokeapi'
+import { PAGE_SIZE } from '@/shared/api/pokeapi'
 import {
   getStoredPageSize,
   parsePageSize,
   setStoredPageSize,
   type PageSizeOption,
-} from '../lib/pageSize'
+} from '@/shared/lib/pageSize'
 
 export function usePageSize() {
   const [searchParams, setSearchParams] = useSearchParams()

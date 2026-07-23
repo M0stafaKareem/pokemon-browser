@@ -1,4 +1,4 @@
-import type { PokemonCardData } from '../types/pokemon'
+import type { PokemonCardData } from '@/shared/types/pokemon'
 import { PokemonCard } from './PokemonCard'
 import styles from './PokemonGrid.module.css'
 

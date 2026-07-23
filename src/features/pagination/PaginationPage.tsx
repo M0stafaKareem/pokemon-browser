@@ -1,12 +1,12 @@
 import { useSearchParams } from 'react-router'
-import { PAGE_SIZE } from '../api/pokeapi'
-import { usePokemonPage } from '../hooks/usePokemon'
-import { usePageSize } from '../hooks/usePageSize'
-import { PokemonGrid } from '../components/PokemonGrid'
-import { PaginationControls } from '../components/PaginationControls'
-import { PageSizeSelect } from '../components/PageSizeSelect'
-import { QueryBoundary } from '../components/QueryBoundary'
-import styles from './ListPage.module.css'
+import { PAGE_SIZE } from '@/shared/api/pokeapi'
+import { usePageSize } from '@/shared/hooks/usePageSize'
+import { PageSizeSelect } from '@/shared/ui/PageSizeSelect'
+import { PokemonGrid } from '@/shared/ui/PokemonGrid'
+import { QueryBoundary } from '@/shared/ui/QueryBoundary'
+import styles from '@/shared/styles/ListPage.module.css'
+import { PaginationControls } from './PaginationControls'
+import { usePokemonPage } from './usePokemonPage'
 
 function buildListPath(page: number, pageSize: number): string {
   const params = new URLSearchParams()

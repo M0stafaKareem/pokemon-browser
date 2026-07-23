@@ -1,9 +1,9 @@
 import { Link, useLocation, useParams } from 'react-router'
-import { usePokemonDetail } from '../hooks/usePokemon'
-import { QueryBoundary } from '../components/QueryBoundary'
-import { DetailSkeleton } from '../components/DetailSkeleton'
-import { PokemonImage } from '../components/PokemonImage'
-import { typeColors } from '../styles/typeColors'
+import { PokemonImage } from '@/shared/ui/PokemonImage'
+import { QueryBoundary } from '@/shared/ui/QueryBoundary'
+import { DetailSkeleton } from './DetailSkeleton'
+import { typeColors } from './typeColors'
+import { usePokemonDetail } from './usePokemonDetail'
 import styles from './PokemonDetailPage.module.css'
 
 const STAT_LABELS: Record<string, string> = {

@@ -55,20 +55,17 @@ npm run dev
 
 ```
 src/
-├── api/          # Pure PokéAPI helpers (no React)
-├── hooks/        # Query keys and Suspense hooks
-├── components/   # Reusable UI + CSS Modules
-├── pages/        # Route screens
-├── routes/       # Router configuration
-├── styles/       # Global tokens and type colors
-└── types/        # Shared TypeScript models
+├── app/          # Layout shell and router
+├── features/     # Mode features (pagination, load-more, infinite-scroll, detail)
+├── shared/       # API, types, list UI, page-size, shared hooks
+└── main.tsx      # Providers + entry
 ```
 
 
 
 ## Architecture notes
 
-- **API / hooks / UI separation** keeps network logic testable and UI presentational.
+- **Feature modules + shared kit** keep mode-specific UI colocated while list grid/API stay reusable.
 - **Suspense + Error Boundaries** handle loading and failure declaratively — no local `isLoading` flags for primary fetches.
 - **Separate infinite-query keys** for load-more and infinite scroll so the two modes do not share list state.
 - **SPA rewrites** in `vercel.json` keep deep links like `/pokemon/4` working after deploy.
