@@ -12,8 +12,19 @@ function InfiniteScrollContent() {
     usePokemonInfinite(PAGE_SIZE, 'infinite-scroll')
 
   const sentinelRef = useRef<HTMLDivElement>(null)
+  const fetchNextPageRef = useRef(fetchNextPage)
+  const hasNextPageRef = useRef(hasNextPage)
+  const isFetchingNextPageRef = useRef(isFetchingNextPage)
+
   const cards = flattenUniqueCards(data.pages)
   const total = data.pages[0]?.count ?? cards.length
+  const animateEntrance = cards.length <= PAGE_SIZE
+
+  useEffect(() => {
+    fetchNextPageRef.current = fetchNextPage
+    hasNextPageRef.current = hasNextPage
+    isFetchingNextPageRef.current = isFetchingNextPage
+  })
 
   useEffect(() => {
     const node = sentinelRef.current
@@ -23,24 +34,42 @@ function InfiniteScrollContent() {
       (entries) => {
         const [entry] = entries
         if (!entry?.isIntersecting) return
-        if (!hasNextPage || isFetchingNextPage) return
-        void fetchNextPage()
+        if (!hasNextPageRef.current || isFetchingNextPageRef.current) return
+        void fetchNextPageRef.current()
       },
-      { rootMargin: '240px 0px' },
+      { rootMargin: '480px 0px' },
     )
 
     observer.observe(node)
     return () => observer.disconnect()
-  }, [fetchNextPage, hasNextPage, isFetchingNextPage])
+  }, [])
 
   return (
     <>
-      <PokemonGrid pokemon={cards} from="/infinite-scroll" />
+      <PokemonGrid
+        pokemon={cards}
+        from="/infinite-scroll"
+        animateEntrance={animateEntrance}
+      />
       <p className={styles.meta}>
         Showing {cards.length} of {total} Pokémon
         {!hasNextPage ? ' · End of list' : ''}
       </p>
-      {isFetchingNextPage ? <PokeballSpinner /> : null}
+      {hasNextPage ? (
+        <div
+          className={styles.loaderRegion}
+          aria-busy={isFetchingNextPage}
+          aria-live="polite"
+        >
+          <div
+            className={
+              isFetchingNextPage ? styles.loaderVisible : styles.loaderHidden
+            }
+          >
+            <PokeballSpinner active={isFetchingNextPage} />
+          </div>
+        </div>
+      ) : null}
       <div ref={sentinelRef} className={styles.sentinel} aria-hidden />
     </>
   )

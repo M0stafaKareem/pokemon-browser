@@ -57,8 +57,16 @@
   }
 }
 
+.paused .ball {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ball {
     animation: pulse 1.2s ease-in-out infinite;
+  }
+
+  .paused .ball {
+    animation: none;
   }
 }
