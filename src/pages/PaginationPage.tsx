@@ -1,15 +1,10 @@
 import { useSearchParams } from 'react-router'
 import { PAGE_SIZE } from '../api/pokeapi'
 import { usePokemonPage } from '../hooks/usePokemon'
+import { usePageSize } from '../hooks/usePageSize'
 import { PokemonGrid } from '../components/PokemonGrid'
 import { PaginationControls } from '../components/PaginationControls'
-import {
-  PageSizeSelect,
-} from '../components/PageSizeSelect'
-import {
-  parsePageSize,
-  type PageSizeOption,
-} from '../lib/pageSize'
+import { PageSizeSelect } from '../components/PageSizeSelect'
 import { QueryBoundary } from '../components/QueryBoundary'
 import styles from './ListPage.module.css'
 
@@ -56,15 +51,7 @@ function PaginationContent({ pageSize }: { pageSize: number }) {
 }
 
 export function PaginationPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const pageSize = parsePageSize(searchParams.get('pageSize'), PAGE_SIZE)
-
-  const handlePageSizeChange = (nextSize: PageSizeOption) => {
-    const params = new URLSearchParams()
-    if (nextSize !== PAGE_SIZE) params.set('pageSize', String(nextSize))
-    setSearchParams(params)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+  const { pageSize, setPageSize } = usePageSize()
 
   return (
     <section className={styles.section}>
@@ -75,7 +62,7 @@ export function PaginationPage() {
             Browse Pokémon with previous, next, and page numbers.
           </p>
         </div>
-        <PageSizeSelect value={pageSize} onChange={handlePageSizeChange} />
+        <PageSizeSelect value={pageSize} onChange={setPageSize} />
       </div>
       <QueryBoundary>
         <PaginationContent key={pageSize} pageSize={pageSize} />

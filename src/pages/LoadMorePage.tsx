@@ -1,22 +1,11 @@
-import { useSearchParams } from 'react-router'
-import { PAGE_SIZE } from '../api/pokeapi'
 import { flattenUniqueCards, usePokemonInfinite } from '../hooks/usePokemon'
+import { usePageSize } from '../hooks/usePageSize'
 import { PokemonGrid } from '../components/PokemonGrid'
 import { LoadMoreButton } from '../components/LoadMoreButton'
-import {
-  PageSizeSelect,
-} from '../components/PageSizeSelect'
-import {
-  parsePageSize,
-  type PageSizeOption,
-} from '../lib/pageSize'
+import { PageSizeSelect } from '../components/PageSizeSelect'
+import { buildModePath } from '../lib/pageSize'
 import { QueryBoundary } from '../components/QueryBoundary'
 import styles from './ListPage.module.css'
-
-function buildListPath(pageSize: number): string {
-  if (pageSize === PAGE_SIZE) return '/load-more'
-  return `/load-more?pageSize=${pageSize}`
-}
 
 function LoadMoreContent({ pageSize }: { pageSize: number }) {
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
@@ -27,7 +16,10 @@ function LoadMoreContent({ pageSize }: { pageSize: number }) {
 
   return (
     <>
-      <PokemonGrid pokemon={cards} from={buildListPath(pageSize)} />
+      <PokemonGrid
+        pokemon={cards}
+        from={buildModePath('/load-more', pageSize)}
+      />
       <p className={styles.meta}>
         Showing {cards.length} of {total} Pokémon · {pageSize} per batch
       </p>
@@ -43,15 +35,7 @@ function LoadMoreContent({ pageSize }: { pageSize: number }) {
 }
 
 export function LoadMorePage() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const pageSize = parsePageSize(searchParams.get('pageSize'), PAGE_SIZE)
-
-  const handlePageSizeChange = (nextSize: PageSizeOption) => {
-    const params = new URLSearchParams()
-    if (nextSize !== PAGE_SIZE) params.set('pageSize', String(nextSize))
-    setSearchParams(params)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+  const { pageSize, setPageSize } = usePageSize()
 
   return (
     <section className={styles.section}>
@@ -62,7 +46,7 @@ export function LoadMorePage() {
             Append the next batch of Pokémon without resetting the list.
           </p>
         </div>
-        <PageSizeSelect value={pageSize} onChange={handlePageSizeChange} />
+        <PageSizeSelect value={pageSize} onChange={setPageSize} />
       </div>
       <QueryBoundary>
         <LoadMoreContent key={pageSize} pageSize={pageSize} />

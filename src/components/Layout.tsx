@@ -1,14 +1,24 @@
-import { Link, NavLink, Outlet, useMatch } from 'react-router'
+import { Link, NavLink, Outlet, useMatch, useSearchParams } from 'react-router'
+import {
+  buildModePath,
+  getStoredPageSize,
+  parsePageSize,
+} from '../lib/pageSize'
 import styles from './Layout.module.css'
 
 export function AppLayout() {
   const detailMatch = useMatch('/pokemon/:id')
   const showModeSwitcher = !detailMatch
+  const [searchParams] = useSearchParams()
+  const pageSize = parsePageSize(
+    searchParams.get('pageSize'),
+    getStoredPageSize(),
+  )
 
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
-        <Link to="/pagination" className={styles.brand}>
+        <Link to={buildModePath('/pagination', pageSize)} className={styles.brand}>
           <span className={styles.brandName}>Pokédex</span>
           {showModeSwitcher ? (
             <p className={styles.tagline}>
@@ -20,7 +30,7 @@ export function AppLayout() {
         {showModeSwitcher ? (
           <nav className={styles.nav} aria-label="List modes">
             <NavLink
-              to="/pagination"
+              to={buildModePath('/pagination', pageSize)}
               className={({ isActive }) =>
                 isActive ? `${styles.tab} ${styles.tabActive}` : styles.tab
               }
@@ -28,7 +38,7 @@ export function AppLayout() {
               Pagination
             </NavLink>
             <NavLink
-              to="/load-more"
+              to={buildModePath('/load-more', pageSize)}
               className={({ isActive }) =>
                 isActive ? `${styles.tab} ${styles.tabActive}` : styles.tab
               }
@@ -36,7 +46,7 @@ export function AppLayout() {
               Load More
             </NavLink>
             <NavLink
-              to="/infinite-scroll"
+              to={buildModePath('/infinite-scroll', pageSize)}
               className={({ isActive }) =>
                 isActive ? `${styles.tab} ${styles.tabActive}` : styles.tab
               }

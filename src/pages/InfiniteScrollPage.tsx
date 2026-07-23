@@ -1,15 +1,17 @@
 import { useEffect, useRef } from 'react'
-import { PAGE_SIZE } from '../api/pokeapi'
 import { flattenUniqueCards, usePokemonInfinite } from '../hooks/usePokemon'
+import { usePageSize } from '../hooks/usePageSize'
 import { PokemonGrid } from '../components/PokemonGrid'
 import { PokeballSpinner } from '../components/PokeballSpinner'
+import { PageSizeSelect } from '../components/PageSizeSelect'
+import { buildModePath } from '../lib/pageSize'
 import { QueryBoundary } from '../components/QueryBoundary'
 import { ScrollToTopButton } from '../components/ScrollToTopButton'
 import styles from './ListPage.module.css'
 
-function InfiniteScrollContent() {
+function InfiniteScrollContent({ pageSize }: { pageSize: number }) {
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    usePokemonInfinite(PAGE_SIZE, 'infinite-scroll')
+    usePokemonInfinite(pageSize, 'infinite-scroll')
 
   const sentinelRef = useRef<HTMLDivElement>(null)
   const fetchNextPageRef = useRef(fetchNextPage)
@@ -18,7 +20,7 @@ function InfiniteScrollContent() {
 
   const cards = flattenUniqueCards(data.pages)
   const total = data.pages[0]?.count ?? cards.length
-  const animateEntrance = cards.length <= PAGE_SIZE
+  const animateEntrance = cards.length <= pageSize
 
   useEffect(() => {
     fetchNextPageRef.current = fetchNextPage
@@ -48,11 +50,11 @@ function InfiniteScrollContent() {
     <>
       <PokemonGrid
         pokemon={cards}
-        from="/infinite-scroll"
+        from={buildModePath('/infinite-scroll', pageSize)}
         animateEntrance={animateEntrance}
       />
       <p className={styles.meta}>
-        Showing {cards.length} of {total} Pokémon
+        Showing {cards.length} of {total} Pokémon · {pageSize} per batch
         {!hasNextPage ? ' · End of list' : ''}
       </p>
       {hasNextPage ? (
@@ -76,17 +78,22 @@ function InfiniteScrollContent() {
 }
 
 export function InfiniteScrollPage() {
+  const { pageSize, setPageSize } = usePageSize()
+
   return (
     <section className={styles.section}>
       <div className={styles.intro}>
-        <h1 className={styles.title}>Infinite Scroll</h1>
-        <p className={styles.subtitle}>
-          Keep scrolling — the next batch loads automatically when you near the
-          bottom.
-        </p>
+        <div className={styles.introText}>
+          <h1 className={styles.title}>Infinite Scroll</h1>
+          <p className={styles.subtitle}>
+            Keep scrolling — the next batch loads automatically when you near the
+            bottom.
+          </p>
+        </div>
+        <PageSizeSelect value={pageSize} onChange={setPageSize} />
       </div>
       <QueryBoundary>
-        <InfiniteScrollContent />
+        <InfiniteScrollContent key={pageSize} pageSize={pageSize} />
       </QueryBoundary>
       <ScrollToTopButton />
     </section>
