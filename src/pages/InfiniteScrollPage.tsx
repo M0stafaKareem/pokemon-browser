@@ -9,6 +9,9 @@ import { QueryBoundary } from '../components/QueryBoundary'
 import { ScrollToTopButton } from '../components/ScrollToTopButton'
 import styles from './ListPage.module.css'
 
+/** Prefetch distance — keep in sync with the fill-viewport check below. */
+const ROOT_MARGIN_PX = 480
+
 function InfiniteScrollContent({ pageSize }: { pageSize: number }) {
   const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
     usePokemonInfinite(pageSize, 'infinite-scroll')
@@ -39,12 +42,27 @@ function InfiniteScrollContent({ pageSize }: { pageSize: number }) {
         if (!hasNextPageRef.current || isFetchingNextPageRef.current) return
         void fetchNextPageRef.current()
       },
-      { rootMargin: '480px 0px' },
+      { rootMargin: `${ROOT_MARGIN_PX}px 0px` },
     )
 
     observer.observe(node)
     return () => observer.disconnect()
   }, [])
+
+  // Small batches often never push the sentinel out of view, so the observer
+  // won't fire again after the first load. Keep fetching until it leaves the
+  // prefetch range (or the list ends).
+  useEffect(() => {
+    if (!hasNextPage || isFetchingNextPage) return
+
+    const node = sentinelRef.current
+    if (!node) return
+
+    const top = node.getBoundingClientRect().top
+    if (top <= window.innerHeight + ROOT_MARGIN_PX) {
+      void fetchNextPage()
+    }
+  }, [cards.length, fetchNextPage, hasNextPage, isFetchingNextPage])
 
   return (
     <>
